@@ -39,8 +39,8 @@
   "geo": {"@type": "GeoCoordinates", "latitude": 46.0362, "longitude": 4.0742},
   "sameAs": ["https://www.instagram.com/bo_passage_roanne/"],
   "openingHoursSpecification": [
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday"],"opens":"09:00","closes":"22:30"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"09:00","closes":"01:00"}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday"],"opens":"08:00","closes":"22:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"08:00","closes":"01:00"}
   ]
 }
 </script>
@@ -431,7 +431,7 @@
     <div class="pillars reveal">
       <div class="pillar">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h12v6a5 5 0 0 1-10 0V8zM16 9h2a2 2 0 0 1 0 4h-2M5 21h10"/></svg>
-        <h4>Café dès 9h</h4><p>Du mardi au samedi, et surtout les mardis et vendredis, jours de marché. Café illy, viennoiseries, journaux. Tea time vers 16h.</p>
+        <h4>Café dès 8h</h4><p>Du mardi au samedi, et surtout les mardis et vendredis, jours de marché. Café illy, viennoiseries, journaux. Tea time vers 16h.</p>
       </div>
       <div class="pillar">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12h18M5 12a7 7 0 0 1 14 0M4 16h16M12 5v1"/></svg>
@@ -457,7 +457,7 @@
     <div class="rule short"><i></i></div>
     <p class="lead">Chaque moment a sa carte. Venez pour l'un, restez pour le suivant.</p>
     <div class="day reveal">
-      <article><div class="h">9h – 11h30</div><h3>Le matin</h3><p>Café, thé, viennoiseries. Ouvert dès 9h du mardi au samedi, idéal après le marché du mardi et du vendredi.</p><span class="price">Café 2 €</span></article>
+      <article><div class="h">8h – 11h30</div><h3>Le matin</h3><p>Café, thé, viennoiseries. Ouvert dès 8h du mardi au samedi, idéal après le marché du mardi et du vendredi.</p><span class="price">Café 2 €</span></article>
       <article><div class="h">12h – 14h30</div><h3>Le midi</h3><p>Une planche, une assiette, une douzaine d'huîtres ou des crevettes, avec un verre de vin. Simple, bon et sans attendre.</p><span class="price">Planches &amp; assiettes</span></article>
       <article><div class="h">16h – 17h30</div><h3>Le tea time</h3><p>Thés, infusions, cafés, chocolat chaud et quelques gâteaux pour la pause de l'après-midi.</p><span class="price">Thé 3,50 €</span></article>
       <article><div class="h">17h30 – 19h30</div><h3>L'happy hour</h3><p>Du mardi au samedi. Demi, pinte, cocktail au choix à petit prix, planche à partager.</p><span class="price">Cocktail 6 €</span></article>
@@ -920,11 +920,11 @@
         <div class="rule left"><i></i></div>
         <table class="hours" id="hours">
           <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
-          <tr data-d="2"><td>Mardi</td><td>9h – 22h30</td></tr>
-          <tr data-d="3"><td>Mercredi</td><td>9h – 22h30</td></tr>
-          <tr data-d="4"><td>Jeudi</td><td>9h – 1h</td></tr>
-          <tr data-d="5"><td>Vendredi</td><td>9h – 1h</td></tr>
-          <tr data-d="6"><td>Samedi</td><td>9h – 1h</td></tr>
+          <tr data-d="2"><td>Mardi</td><td>8h – 22h30</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>8h – 22h30</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>8h – 1h</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>8h – 1h</td></tr>
+          <tr data-d="6"><td>Samedi</td><td>8h – 1h</td></tr>
           <tr data-d="0"><td>Dimanche</td><td>Fermé · brunch de groupe sur réservation</td></tr>
         </table>
         <p style="margin-top:1.2rem;font-style:italic;color:rgba(251,244,233,.75);font-size:.95rem">Fermé le dimanche et le lundi (brunch du dimanche possible pour les groupes, sur réservation). Happy hour du mardi au samedi de 17h30 à 19h30. Privatisation possible en dehors de ces horaires.</p>
@@ -1026,7 +1026,7 @@
 
   // Horaires du jour (heure de Paris)
   (function(){
-    const H={1:[],2:[[9,0,22,30]],3:[[9,0,22,30]],4:[[9,0,25,0]],5:[[9,0,25,0]],6:[[9,0,25,0]],0:[]};
+    const H={1:[],2:[[8,0,22,30]],3:[[8,0,22,30]],4:[[8,0,25,0]],5:[[8,0,25,0]],6:[[8,0,25,0]],0:[]};
     const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
     let d=now.getDay(),m=now.getHours()*60+now.getMinutes();
     // après minuit : on reste sur la journée de la veille si elle finit tard
@@ -1038,7 +1038,7 @@
     for(const [h1,m1,h2,m2] of H[d]){const a=h1*60+m1,b=h2*60+m2;
       if(m>=a&&m<b){txt='Ouvert · jusqu\'à '+f(h2,m2);cls='open';break}
       if(m<a){txt='Fermé · ouverture à '+f(h1,m1);break}}
-    if(!txt)txt=H[d].length?'Fermé · à demain':(d===0?'Fermé le dimanche · brunch de groupe sur réservation':'Fermé le lundi · à demain 9h');
+    if(!txt)txt=H[d].length?'Fermé · à demain':(d===0?'Fermé le dimanche · brunch de groupe sur réservation':'Fermé le lundi · à demain 8h');
     const el=document.getElementById('today-status');el.textContent=txt;el.className=cls;
     document.getElementById('year').textContent=now.getFullYear();
   })();
