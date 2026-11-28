@@ -4,7 +4,7 @@ export const TIERS = [
   { n: 300,  title: "Apéritif pour deux",            sub: "cocktails ou verres de vin + tapas" },
   { n: 500,  title: "Planche Découverte",            sub: "à partager" },
   { n: 700,  title: "Bouteille de Rosé pétillant",   sub: "Domaine des 7 Parcelles · à partager entre ami(e)s" },
-  { n: 1000, title: "Repas pour deux",               sub: "entrée, plat, dessert" },
+  { n: 1000, title: "Planche marocaine + 2 boissons", sub: "à partager" },
 ];
 export const PLATFORMS = ["Instagram", "Facebook"];
 export const DEFAULT_TIERS = { Instagram: [300, 500, 700, 1000], Facebook: [500, 700, 1000, 1200] };
@@ -234,7 +234,7 @@ Pour fêter notre communauté qui grandit, on vous gâte ! À chaque palier d'ab
 🥂 300 abonnés → Apéritif pour deux
 🧀 500 abonnés → Planche Découverte à partager
 🍾 700 abonnés → Bouteille de Rosé pétillant du Domaine des 7 Parcelles, à partager entre ami(e)s
-🍽️ 1000 abonnés → Repas pour deux
+🧆 1000 abonnés → Planche marocaine + 2 boissons
 
 Pour participer :
 1️⃣ Abonne-toi à @bo_passage_roanne
@@ -256,7 +256,7 @@ Vous êtes déjà 500 à nous suivre, merci ! Pour vous remercier, à chaque pal
 🥂 500 abonnés → Apéritif pour deux
 🧀 700 abonnés → Planche Découverte à partager
 🍾 1000 abonnés → Bouteille de Rosé pétillant du Domaine des 7 Parcelles, à partager entre ami(e)s
-🍽️ 1200 abonnés → Repas pour deux
+🧆 1200 abonnés → Planche marocaine + 2 boissons
 
 Pour participer :
 1️⃣ Abonnez-vous à la page Bô Passage Roanne
