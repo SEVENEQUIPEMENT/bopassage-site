@@ -45,6 +45,14 @@ export async function gget(path, params = {}, tok) {
   if (!r.ok || j.error) throw new Error("Graph " + path + " : " + (j.error?.message || r.status));
   return j;
 }
+export async function gdelete(path, tok) {
+  const u = new URL(G + path);
+  u.searchParams.set("access_token", tok || token());
+  const r = await fetch(u, { method: "DELETE" });
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error("Graph DELETE " + path + " : " + (j.error?.message || r.status));
+  return j;
+}
 export async function gpost(path, params = {}, tok) {
   const u = new URL(G + path);
   const body = new URLSearchParams({ ...params, access_token: tok || token() });

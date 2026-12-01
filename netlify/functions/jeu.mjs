@@ -1,9 +1,9 @@
-import { loadState, saveState, sync, resolveIds, recentPosts, publishLaunch, tiersFor, PLATFORMS, LAUNCH_TEXTS, gget, gpost, runScheduled } from "./_lib.mjs";
+import { loadState, saveState, sync, resolveIds, recentPosts, publishLaunch, tiersFor, PLATFORMS, LAUNCH_TEXTS, gget, gpost, gdelete, runScheduled } from "./_lib.mjs";
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const pub = (st) => ({
   tiers: { Instagram: tiersFor("Instagram", st.config), Facebook: tiersFor("Facebook", st.config) }, platforms: PLATFORMS, counts: st.counts, lastError: st.lastError,
   log: st.log.slice(-200),
-  scheduled: (st.scheduled || []).map(j => ({ id: j.id, at: j.at, label: j.label, fb: j.fb, ig: j.ig, done: !!j.done, error: j.error || null, video: !!j.video })),
+  scheduled: (st.scheduled || []).map(j => ({ id: j.id, at: j.at, label: j.label, fb: j.fb, ig: j.ig, done: !!j.done, error: j.error || null, video: !!j.video, fbId: j.fbId || null, igId: j.igId || null })),
   draws: Object.fromEntries(Object.entries(st.draws).map(([k, d]) => [k, d.pending ? { pending: true, reason: d.reason } : { ...d, participants: d.participants, winner: { name: d.winner.name, permalink: d.winner.permalink || "" } }])),
   config: { autoPost: st.config.autoPost, requireTag: st.config.requireTag, enabled: st.config.enabled, igMediaId: st.config.igMediaId || "", fbPostId: st.config.fbPostId || "", igMediaIds: st.config.igMediaIds || [], fbPostIds: st.config.fbPostIds || [], manual: st.config.manual || { Instagram: [], Facebook: [] }, igUsername: st.config.igUsername, fbPageName: st.config.fbPageName, tiers: st.config.tiers },
 });
@@ -52,6 +52,11 @@ async function handle(req) {
       await new Promise(r => setTimeout(r, 1500));
     }
     return J({ ok: true, done: false });
+  }
+  if (body.action === "delete-fb" && body.id) {
+    await resolveIds(st.config);
+    await gdelete(`/${body.id}`, st.config.fbPageToken);
+    return J({ ok: true });
   }
   if (body.action === "post-fb") {
     await resolveIds(st.config);
