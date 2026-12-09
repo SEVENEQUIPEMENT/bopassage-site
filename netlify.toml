@@ -30,3 +30,4 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
     Accept-Ranges = "bytes"
+    Access-Control-Allow-Origin = "*"
