@@ -53,6 +53,39 @@ async function handle(req) {
     }
     return J({ ok: true, done: false });
   }
+  if (body.action === "audit") {
+    await resolveIds(st.config);
+    const q = (body.q || "momo|mohamed|marri|marry").toLowerCase();
+    const re = new RegExp(q, "i");
+    const out = { fb: [], ig: [], fbVideos: [], fbPhotos: [], page: null };
+    out.page = await gget(`/${st.config.fbPageId}`, { fields: "about,description,bio,general_info,company_overview,mission,intro" }, st.config.fbPageToken).catch(e => ({ error: e.message }));
+    let url = `/${st.config.fbPageId}/posts`; let params = { fields: "id,message,permalink_url,created_time,attachments{media_type,type}", limit: 100 };
+    for (let i = 0; i < 6 && url; i++) {
+      const r = await gget(url, params, st.config.fbPageToken);
+      for (const p of r.data || []) if (re.test(p.message || "")) out.fb.push({ id: p.id, at: p.created_time, type: p.attachments?.data?.[0]?.media_type || p.attachments?.data?.[0]?.type || "", url: p.permalink_url, text: (p.message || "").slice(0, 300) });
+      url = r.paging?.next ? r.paging.next.replace(/^https:\/\/graph\.facebook\.com\/v[\d.]+/, "") : null; params = {};
+    }
+    for (const kind of ["videos", "photos"]) {
+      let u = `/${st.config.fbPageId}/${kind}`; let pr = { fields: kind === "videos" ? "id,description,title,created_time,permalink_url,source" : "id,name,created_time,link,images", limit: 100, type: "uploaded" };
+      for (let i = 0; i < 4 && u; i++) {
+        const r = await gget(u, pr, st.config.fbPageToken);
+        for (const m of r.data || []) { const t = (m.description || m.title || m.name || ""); if (re.test(t)) (kind === "videos" ? out.fbVideos : out.fbPhotos).push({ id: m.id, at: m.created_time, text: t.slice(0, 300), url: m.permalink_url || m.link, src: m.source || m.images?.[0]?.source }); }
+        u = r.paging?.next ? r.paging.next.replace(/^https:\/\/graph\.facebook\.com\/v[\d.]+/, "") : null; pr = {};
+      }
+    }
+    let iu = `/${st.config.igUserId}/media`; let ip = { fields: "id,caption,media_type,media_url,permalink,timestamp", limit: 100 };
+    for (let i = 0; i < 6 && iu; i++) {
+      const r = await gget(iu, ip);
+      for (const m of r.data || []) if (re.test(m.caption || "")) out.ig.push({ id: m.id, at: m.timestamp, type: m.media_type, url: m.permalink, src: m.media_url, text: (m.caption || "").slice(0, 300) });
+      iu = r.paging?.next ? r.paging.next.replace(/^https:\/\/graph\.facebook\.com\/v[\d.]+/, "") : null; ip = {};
+    }
+    return J(out);
+  }
+  if (body.action === "edit-fb" && body.id && typeof body.message === "string") {
+    await resolveIds(st.config);
+    await gpost(`/${body.id}`, { message: body.message }, st.config.fbPageToken);
+    return J({ ok: true });
+  }
   if (body.action === "delete-fb" && body.id) {
     await resolveIds(st.config);
     await gdelete(`/${body.id}`, st.config.fbPageToken);
