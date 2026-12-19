@@ -39,8 +39,9 @@
   "geo": {"@type": "GeoCoordinates", "latitude": 46.0362, "longitude": 4.0742},
   "sameAs": ["https://www.instagram.com/bo_passage_roanne/"],
   "openingHoursSpecification": [
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday"],"opens":"08:00","closes":"22:30"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"08:00","closes":"01:00"}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday"],"opens":"08:00","closes":"22:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Saturday"],"opens":"08:00","closes":"01:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"08:00","closes":"00:00"}
   ]
 }
 </script>
@@ -461,7 +462,7 @@
       <article><div class="h">12h – 14h30</div><h3>Le midi</h3><p>Une planche, une assiette, une douzaine d'huîtres ou des crevettes, avec un verre de vin. Simple, bon et sans attendre.</p><span class="price">Planches &amp; assiettes</span></article>
       <article><div class="h">16h – 17h30</div><h3>Le tea time</h3><p>Thés, infusions, cafés, chocolat chaud et quelques gâteaux pour la pause de l'après-midi.</p><span class="price">Thé 3,50 €</span></article>
       <article><div class="h">17h30 – 19h30</div><h3>L'happy hour</h3><p>Du mardi au vendredi. Demi, pinte, cocktail au choix à petit prix, planche à partager.</p><span class="price">Cocktail 6 €</span></article>
-      <article><div class="h">19h – 1h</div><h3>Le soir</h3><p>Tapas, planches, cocktails et bulles, et les soirées : karaoké, DJ set, scène ouverte. Jusqu'à 22h30 mardi et mercredi, 1h du matin du jeudi au samedi.</p><span class="price">Entrée libre</span></article>
+      <article><div class="h">19h – 1h</div><h3>Le soir</h3><p>Tapas, planches, cocktails et bulles, et les soirées : karaoké, DJ set, scène ouverte. Jusqu'à 22h30 le mardi, minuit jeudi et vendredi, 1h du matin mercredi et samedi.</p><span class="price">Entrée libre</span></article>
     </div>
   </div>
 </section>
@@ -939,9 +940,9 @@
         <table class="hours" id="hours">
           <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
           <tr data-d="2"><td>Mardi</td><td>8h – 22h30</td></tr>
-          <tr data-d="3"><td>Mercredi</td><td>8h – 22h30</td></tr>
-          <tr data-d="4"><td>Jeudi</td><td>8h – 1h</td></tr>
-          <tr data-d="5"><td>Vendredi</td><td>8h – 1h</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>8h – 1h</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>8h – minuit</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>8h – minuit</td></tr>
           <tr data-d="6"><td>Samedi</td><td>8h – 1h</td></tr>
           <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
         </table>
@@ -1044,14 +1045,14 @@
 
   // Horaires du jour (heure de Paris)
   (function(){
-    const H={1:[],2:[[8,0,22,30]],3:[[8,0,22,30]],4:[[8,0,25,0]],5:[[8,0,25,0]],6:[[8,0,25,0]],0:[]};
+    const H={1:[],2:[[8,0,22,30]],3:[[8,0,25,0]],4:[[8,0,24,0]],5:[[8,0,24,0]],6:[[8,0,25,0]],0:[]};
     const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
     let d=now.getDay(),m=now.getHours()*60+now.getMinutes();
     // après minuit : on reste sur la journée de la veille si elle finit tard
     const pd=(d+6)%7;const prev=(H[pd]||[]).slice(-1)[0];
     if(prev && m<5*60 && prev[2]*60+prev[3]>24*60){d=pd;m+=24*60}
     document.querySelectorAll('#hours tr').forEach(tr=>{if(+tr.dataset.d===now.getDay())tr.classList.add('today')});
-    const f=(h,mi)=>(h%24)+'h'+(mi?String(mi).padStart(2,'0'):'');
+    const f=(h,mi)=>(h===24&&!mi)?'minuit':(h%24)+'h'+(mi?String(mi).padStart(2,'0'):'');
     let txt='',cls='closed';
     for(const [h1,m1,h2,m2] of H[d]){const a=h1*60+m1,b=h2*60+m2;
       if(m>=a&&m<b){txt='Ouvert · jusqu\'à '+f(h2,m2);cls='open';break}
