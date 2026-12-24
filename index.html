@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bô Passage — Bar à vin · Tapas · Lounge, Place du Marché, Roanne</title>
-<meta name="description" content="Bô Passage, bar à vin, tapas et lounge sous les arcades de la place du Marché à Roanne. Planches, huîtres, cocktails maison, happy hour, karaoké le mercredi, DJ set le jeudi, scène ouverte le vendredi. Privatisation possible.">
-<meta property="og:title" content="Bô Passage — Bar à vin · Tapas · Lounge · Roanne">
-<meta property="og:description" content="Planches, tapas, cocktails et soirées sous les arcades de la place du Marché. Karaoké mercredi, DJ set jeudi, scène ouverte vendredi. 17 place du Marché, Roanne.">
+<title>Bô Passage — Bar à cocktails · Bar à vin · Tapas, Place du Marché, Roanne</title>
+<meta name="description" content="Bô Passage, bar à cocktails, bar à vin et tapas sous les arcades de la place du Marché à Roanne. Une trentaine de cocktails shakés minute, planches, huîtres, cave choisie, happy hour, karaoké le mercredi, DJ set le jeudi, scène ouverte le vendredi, DJ live le samedi. Privatisation possible.">
+<meta property="og:title" content="Bô Passage — Bar à cocktails · Bar à vin · Tapas · Roanne">
+<meta property="og:description" content="Cocktails, planches, tapas et soirées sous les arcades de la place du Marché. Karaoké mercredi, DJ set jeudi, scène ouverte vendredi, DJ live samedi. 17 place du Marché, Roanne.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.bo-passage.fr/">
-<meta property="og:image" content="https://www.bo-passage.fr/img/salle-arcades.jpg">
+<meta property="og:url" content="https://www.bopassage.fr/">
+<meta property="og:image" content="https://www.bopassage.fr/img/salle-arcades.jpg">
 <meta property="og:locale" content="fr_FR">
-<link rel="canonical" href="https://www.bo-passage.fr/">
+<link rel="canonical" href="https://www.bopassage.fr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2312203C'/%3E%3Cpath d='M14 46V26a9 9 0 0 1 18 0v20M32 46V26a9 9 0 0 1 18 0v20' fill='none' stroke='%23D2B06B' stroke-width='2.5'/%3E%3Cpath d='M32 10l4 4-4 4-4-4z' fill='%23D2B06B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +22,12 @@
   "@context": "https://schema.org",
   "@type": "BarOrPub",
   "name": "Bô Passage",
-  "alternateName": "Bô Passage — Bar à vin · Tapas · Lounge",
-  "image": "https://www.bo-passage.fr/img/salle-arcades.jpg",
-  "url": "https://www.bo-passage.fr/",
+  "alternateName": "Bô Passage — Bar à cocktails · Bar à vin · Tapas",
+  "image": "https://www.bopassage.fr/img/salle-arcades.jpg",
+  "url": "https://www.bopassage.fr/",
   "telephone": "+33451249989",
   "email": "contact@bopassage.fr",
-  "servesCuisine": ["Tapas", "Planches", "Cocktails", "Bar à vin"],
+  "servesCuisine": ["Cocktails", "Tapas", "Planches", "Bar à vin"],
   "priceRange": "€€",
   "address": {
     "@type": "PostalAddress",
@@ -42,6 +42,8 @@
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday"],"opens":"08:00","closes":"22:30"},
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Saturday"],"opens":"08:00","closes":"01:00"},
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"08:00","closes":"00:00"}
+  ],"opens":"09:00","closes":"22:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"09:00","closes":"01:00"}
   ]
 }
 </script>
@@ -337,6 +339,18 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  /* janvier 2027 : carte des cocktails élargie */
+  .bar-grid{grid-template-columns:1fr}
+  .cocktails{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.4rem;align-items:start}
+  .cocktails .mcat{break-inside:avoid}
+  .bar-photos{grid-template-columns:repeat(4,1fr);margin-top:1rem}
+  .bar-photos img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .bar-photos .wide{grid-column:1/-1;aspect-ratio:21/6}
+  @media (max-width:900px){.cocktails{grid-template-columns:1fr 1fr}.bar-photos{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.cocktails{grid-template-columns:1fr}}
+  .ev{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.ev{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.ev{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -377,7 +391,7 @@
   <div class="veil"></div>
   <div class="in">
     <div class="logo-big">
-      <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" aria-label="Bô Passage — Bar à vin · Tapas · Lounge">
+      <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" aria-label="Bô Passage — Bar à cocktails · Bar à vin · Tapas">
         <g fill="none" stroke="#D2B06B" stroke-width="1.6" opacity=".85">
           <path d="M100 190V90a40 40 0 0 1 80 0v100"/>
           <path d="M180 190V90a40 40 0 0 1 80 0v100"/>
@@ -392,11 +406,11 @@
         <text x="300" y="158" text-anchor="middle" font-family="Gelasio, Georgia, serif" font-style="italic" font-weight="500" font-size="92" fill="#D2B06B">Bô Passage</text>
         <g stroke="#D2B06B" stroke-width="1.2"><path d="M180 222h100M320 222h100"/></g>
         <g fill="#D2B06B"><path d="M300 215l7 7-7 7-7-7zM180 219l3 3-3 3-3-3zM420 219l3 3-3 3-3-3z"/></g>
-        <text x="300" y="252" text-anchor="middle" font-family="Gelasio, Georgia, serif" font-size="15" letter-spacing="7" fill="#FBF4E9">BAR À VIN · TAPAS · LOUNGE</text>
+        <text x="300" y="252" text-anchor="middle" font-family="Gelasio, Georgia, serif" font-size="14" letter-spacing="4.5" fill="#FBF4E9">BAR À COCKTAILS · BAR À VIN · TAPAS</text>
       </svg>
     </div>
     <p class="tag">Place du Marché — Roanne</p>
-    <p class="sub">Planches, tapas, cocktails maison et soirées sous les arcades, du café du matin au dernier verre. Du mardi au samedi.</p>
+    <p class="sub">Cocktails shakés minute, planches et tapas à partager, une cave choisie et des soirées sous les arcades, du café du matin au dernier verre. Du mardi au samedi.</p>
     <div class="actions">
       <a href="tel:+33451249989" class="btn solid">Réserver une table</a>
       <a href="#evenements" class="btn">Les soirées</a>
@@ -418,8 +432,8 @@
         <h2 class="title">Un passage sous les arcades</h2>
         <div class="rule left"><i></i></div>
         <p class="lead">Au cœur de Roanne, face au marché, le Bô Passage occupe une belle maison de la place : hauts plafonds, grandes fenêtres en arcade, parquet, fauteuils jaunes et vert profond, cheminée de marbre dans le salon du fond.</p>
-        <p>Un lieu où l'on vient à toute heure : le café du matin après le marché, une planche ou des huîtres à midi, le tea time de l'après-midi, l'apéritif entre collègues, et des soirées qui durent jusqu'à une heure du matin du jeudi au samedi.</p>
-        <p>À la carte, des assiettes simples et généreuses à partager : charcuteries, fromages, foie gras, burrata, huîtres, moules gratinées, crevettes, et notre assiette marocaine. Au bar, une cave choisie, des vins au verre et des cocktails dosés au millilitre, avec du basilic frais, de la menthe, du citron vert pressé minute.</p>
+        <p>Un lieu où l'on vient à toute heure : le café du matin après le marché, une planche ou des huîtres à midi, le tea time de l'après-midi, l'apéritif entre collègues, et des soirées qui durent jusqu'à minuit, ou une heure du matin le mercredi et le samedi.</p>
+        <p>Au bar, c'est la maison des cocktails : une trentaine de recettes, nos signatures et les grands classiques, shakées minute par Rita, notre barmaid. Une cave à vin avec du choix, des vins au verre. Et pour accompagner, des assiettes simples et généreuses à partager : charcuteries, fromages, burrata, fromage rôti, huîtres, moules gratinées, crevettes.</p>
         <p style="margin-top:1.4rem"><a href="#contact" class="btn">Nous trouver</a></p>
       </div>
       <div class="maison-photos reveal">
@@ -432,19 +446,19 @@
     <div class="pillars reveal">
       <div class="pillar">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h12v6a5 5 0 0 1-10 0V8zM16 9h2a2 2 0 0 1 0 4h-2M5 21h10"/></svg>
-        <h4>Café dès 8h</h4><p>Du mardi au samedi, et surtout les mardis et vendredis, jours de marché. Café illy, viennoiseries, journaux. Tea time vers 16h.</p>
+        <h4>Café dès 8h</h4><p>Du mardi au samedi, et surtout les mardis et vendredis, jours de marché. Café, viennoiseries, journaux. Tea time vers 16h.</p>
       </div>
       <div class="pillar">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12h18M5 12a7 7 0 0 1 14 0M4 16h16M12 5v1"/></svg>
-        <h4>Planches &amp; tapas</h4><p>Charcuterie, fromages, foie gras, huîtres, crevettes, fromage rôti. À partager, à toute heure.</p>
+        <h4>Planches &amp; tapas</h4><p>Charcuterie, fromages, burrata, huîtres, crevettes, moules gratinées, fromage rôti. À partager, à toute heure.</p>
       </div>
       <div class="pillar">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 3h12l-5 8v7h3v2H8v-2h3v-7zM7.5 6h9"/></svg>
-        <h4>Cave &amp; cocktails</h4><p>Vins au verre, bulles, champagnes, cocktail signature et les classiques. Happy hour du mardi au vendredi.</p>
+        <h4>Cocktails &amp; cave</h4><p>Une trentaine de cocktails, signatures et classiques, shakés minute. Vins au verre, bulles, champagnes. Happy hour du mardi au vendredi.</p>
       </div>
       <div class="pillar">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 20V9a8 8 0 0 1 16 0v11M4 20h16M9 20v-5h6v5"/></svg>
-        <h4>Des soirées chaque semaine</h4><p>Karaoké le mercredi, DJ set le jeudi, scène ouverte le vendredi. Et la salle se privatise pour vos événements.</p>
+        <h4>Des soirées chaque semaine</h4><p>Karaoké le mercredi, DJ set le jeudi, scène ouverte le vendredi, DJ live le samedi. Et la salle se privatise pour vos événements.</p>
       </div>
     </div>
   </div>
@@ -459,10 +473,10 @@
     <p class="lead">Chaque moment a sa carte. Venez pour l'un, restez pour le suivant.</p>
     <div class="day reveal">
       <article><div class="h">8h – 11h30</div><h3>Le matin</h3><p>Café, thé, viennoiseries. Ouvert dès 8h du mardi au samedi, idéal après le marché du mardi et du vendredi. Formule express 5,50 € (boisson chaude + viennoiserie) ou formule complète 7 € (boisson chaude, croissant ou pain au chocolat, jus Bissardon).</p><span class="price">Dès 5,50 €</span></article>
-      <article><div class="h">12h – 14h30</div><h3>Le midi</h3><p>Une planche, une assiette, une douzaine d'huîtres ou des crevettes, avec un verre de vin. Simple, bon et sans attendre.</p><span class="price">Planches &amp; assiettes</span></article>
+      <article><div class="h">12h – 14h30</div><h3>Le midi</h3><p>Une planche, une assiette, une douzaine d'huîtres ou des crevettes, avec un verre de vin. Simple, bon et sans attendre. Le vendredi, jour de marché : six huîtres et un verre de blanc.</p><span class="price">Planches &amp; assiettes</span></article>
       <article><div class="h">16h – 17h30</div><h3>Le tea time</h3><p>Thés, infusions, cafés, chocolat chaud et quelques gâteaux pour la pause de l'après-midi.</p><span class="price">Thé 3,50 €</span></article>
       <article><div class="h">17h30 – 19h30</div><h3>L'happy hour</h3><p>Du mardi au vendredi. Demi, pinte, cocktail au choix à petit prix, planche à partager.</p><span class="price">Cocktail 6 €</span></article>
-      <article><div class="h">19h – 1h</div><h3>Le soir</h3><p>Tapas, planches, cocktails et bulles, et les soirées : karaoké, DJ set, scène ouverte. Jusqu'à 22h30 le mardi, minuit jeudi et vendredi, 1h du matin mercredi et samedi.</p><span class="price">Entrée libre</span></article>
+      <article><div class="h">19h – 1h</div><h3>Le soir</h3><p>Cocktails, bulles, tapas et planches, et les soirées : karaoké, DJ set, scène ouverte, DJ live. Jusqu'à 22h30 le mardi, minuit jeudi et vendredi, 1h du matin mercredi et samedi.</p><span class="price">Entrée libre</span></article>
     </div>
   </div>
 </section>
@@ -472,16 +486,16 @@
   <div class="wrap">
     <div class="center">
       <span class="kicker">À partager</span>
-      <h2 class="title">La carte</h2>
-      <div class="rule short"><i></i></div>
-      <p class="lead">Des assiettes simples et généreuses, servies du midi au soir, pensées pour accompagner un verre. L'assiette marocaine reste à la carte, et le couscous se commande à l'avance.</p>
+        <h2 class="title">La carte</h2>
+        <div class="rule short"><i></i></div>
+        <p class="lead">Une carte courte, pensée pour accompagner un verre : des assiettes simples et généreuses, des huîtres et des crevettes, servies du midi au dernier verre.</p>
     </div>
 
     <div class="food-strip reveal">
       <figure><img src="img/planche.jpg" alt="Planche charcuterie et fromages" loading="lazy"><figcaption>Planche charcuterie &amp; fromages</figcaption></figure>
       <figure><img src="img/champagne.jpg" alt="Champagne dans son seau" loading="lazy"><figcaption>Bulles &amp; huîtres</figcaption></figure>
-      <figure><img src="img/tapas-marocaines.jpg" alt="Tapas marocaines à partager" loading="lazy"><figcaption>Tapas marocaines</figcaption></figure>
-      <figure><img src="img/plateau-decouverte.jpg" alt="Assiette marocaine à partager" loading="lazy"><figcaption>L'assiette marocaine</figcaption></figure>
+      <figure><img src="img/trio-cocktails.jpg" alt="Trois cocktails maison" loading="lazy"><figcaption>Les cocktails maison</figcaption></figure>
+      <figure><img src="img/bar-verres.jpg" alt="Le bar et ses verres" loading="lazy"><figcaption>Le bar</figcaption></figure>
     </div>
 
     <div class="menu-sheet reveal" style="margin-top:2.5rem">
@@ -489,27 +503,25 @@
         <i class="dia tl"></i><i class="dia tr"></i><i class="dia bl"></i><i class="dia br"></i>
         <div class="head">
           <div class="brand">Bô Passage</div>
-          <div class="sub">Bar à vin · Tapas · Lounge</div>
+          <div class="sub">Bar à cocktails · Bar à vin · Tapas</div>
           <h3>La carte</h3>
-          <em>À partager, du midi au soir</em>
+          <em>À partager, du midi au dernier verre</em>
         </div>
 
         <div class="menu-cols">
           <div>
             <div class="mcat">
-              <h4>Les assiettes</h4>
+              <h4>Assiettes &amp; tapas</h4>
               <div class="dish c"><span class="n">Assiette charcuterie</span></div>
-              <div class="dish-d" style="text-align:center">Jambon de Parme, coppa, lonzo, saucisson, cornichons</div>
+              <div class="dish-d" style="text-align:center">Sélection de la Maison Putanier, cornichons</div>
               <div class="dish c"><span class="n">Assiette fromages</span></div>
               <div class="dish-d" style="text-align:center">Sélection de la Crèmerie des Halles, confiture, fruits secs</div>
-              <div class="dish c"><span class="n">La grande planche à partager</span></div>
-              <div class="dish-d" style="text-align:center">Charcuteries, fromages, olives, fruits secs — pour 3 à 4</div>
-              <div class="dish c"><span class="n">Assiette foie gras</span></div>
-              <div class="dish-d" style="text-align:center">Foie gras mi-cuit, toasts et confit d'oignons</div>
-              <div class="dish c"><span class="n">Assiette marocaine</span></div>
-              <div class="dish-d" style="text-align:center">Briouates, kefta, zaalouk, taktouka, olives, pain marocain</div>
-              <div class="dish c"><span class="n">Fromage rôti &amp; potatoes</span></div>
-              <div class="dish-d" style="text-align:center">Fromage fondant passé au four, potatoes rôties</div>
+              <div class="dish c"><span class="n">Fromage rôti &amp; frites</span></div>
+              <div class="dish-d" style="text-align:center">Fromage fondant passé au four, frites</div>
+              <div class="dish c"><span class="n">Burrata crémeuse</span></div>
+              <div class="dish-d" style="text-align:center">Tomates confites, huile d'olive, basilic</div>
+              <div class="dish c"><span class="n">Sticks de mozzarella</span></div>
+              <div class="dish-d" style="text-align:center">Panés, sauce tomate</div>
             </div>
             <div class="mcat">
               <h4>De la mer</h4>
@@ -524,27 +536,18 @@
 
           <div>
             <div class="mcat">
-              <h4>Tapas &amp; petites faims</h4>
-              <div class="dish c"><span class="n">Burrata crémeuse</span></div>
-              <div class="dish c"><span class="n">Sticks de mozzarella</span></div>
-              <div class="dish c"><span class="n">Nachos gratinés</span></div>
-              <div class="dish c"><span class="n">Houmous &amp; pain pita</span></div>
-              <div class="dish c"><span class="n">Frites · frites de patate douce</span></div>
-            </div>
-            <div class="mcat">
-              <h4>Sur commande</h4>
-              <div class="dish c"><span class="n">Couscous</span></div>
-              <div class="dish-d" style="text-align:center">Légumes, poulet ou viande — à commander la veille, à partir de 4 personnes</div>
+              <h4>Le matin, dès 8h</h4>
+              <div class="dish c"><span class="n">Formule express</span></div>
+              <div class="dish-d" style="text-align:center">Boisson chaude, croissant ou pain au chocolat</div>
+              <div class="dish c"><span class="n">Formule complète</span></div>
+              <div class="dish-d" style="text-align:center">Boisson chaude, viennoiserie, jus de fruits Bissardon</div>
             </div>
             <div class="mcat">
               <h4>Tea time &amp; douceurs</h4>
-              <div class="dish-d" style="text-align:center">Tea time à partir de 16h</div>
-              <div class="dish c"><span class="n">Pâtisseries orientales</span></div>
-              <div class="dish-d" style="text-align:center">Corne de gazelle, ghriba, chebakia</div>
+              <div class="dish-d" style="text-align:center;margin-bottom:.4rem">Tea time vers 16h</div>
               <div class="dish c"><span class="n">Douceur du jour</span></div>
               <div class="dish c"><span class="n">Café ou thé gourmand</span></div>
-              <div class="dish c"><span class="n">Tea time marocain</span></div>
-              <div class="dish-d" style="text-align:center">Thé à la menthe et pâtisseries orientales</div>
+              <div class="dish-d" style="text-align:center">Avec ses mignardises</div>
             </div>
           </div>
         </div>
@@ -552,11 +555,9 @@
         <div class="formules">
           <h4>Le bon plan</h4>
           <div class="fg">
-            <div><b>Formule express · 5,50 €</b><span>Boisson chaude · croissant ou pain au chocolat</span></div>
-            <div><b>Formule complète · 7 €</b><span>Boisson chaude · croissant ou pain au chocolat · jus de fruit Bissardon au choix</span></div>
+            <div><b>Petit déjeuner · 5,50 € ou 7 €</b><span>Formule express (boisson chaude, viennoiserie) · formule complète (+ jus Bissardon)</span></div>
             <div><b>Happy hour · mardi au vendredi 17h30 – 19h30</b><span>Demi 2,50 € · Pinte 5 € · Cocktail 6 €</span></div>
-            <div><b>Planche + 2 verres de vin</b><span>Pour deux, à partager</span></div>
-            <div><b>Couscous &amp; soirées de groupe</b><span>Sur réservation</span></div>
+            <div><b>Vendredi, jour de marché · 14 €</b><span>Six huîtres et un verre de vin blanc</span></div>
           </div>
           <p class="alc">Les prix sont affichés sur place et sur la carte à table.</p>
         </div>
@@ -574,39 +575,63 @@
         <span class="kicker">Au bar</span>
         <h2 class="title">Cocktails &amp; apéritifs</h2>
         <div class="rule left"><i></i></div>
-        <p class="lead" style="margin-bottom:1.6rem">Quarante bouteilles derrière le comptoir, un cocktail signature, les grands classiques et une cave choisie. Shaker, basilic frais, menthe, citron vert pressé minute.</p>
+        <p class="lead" style="margin-bottom:1.6rem">Derrière le comptoir, Rita, notre barmaid : les meilleurs cocktails de Roanne, on assume. Une trentaine de recettes — nos signatures, les grands classiques, les bulles et les longs drinks — shakées minute avec du basilic frais, de la menthe, du citron vert pressé. Et une cave à vin avec du choix pour ceux qui préfèrent le verre.</p>
 
         <div class="cocktails">
           <div class="mcat">
-            <h4>Cocktails</h4>
-            <div class="dish"><span class="n">Basil Smash</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Gin, basilic frais, citron vert — celui qu'on vous redemande</div>
-            <div class="dish"><span class="n">Espresso Martini</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Vodka, café, liqueur de café</div>
-            <div class="dish"><span class="n">Mojito</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhum blanc &amp; brun, menthe, citron vert</div>
-            <div class="dish"><span class="n">Spritz</span><span class="dots"></span><span class="p">8 €</span></div>
-            <div class="dish"><span class="n">Bellini</span><span class="dots"></span><span class="p">12 €</span></div><div class="dish-d">Champagne, jus de pêche frais</div>
-            <div class="dish"><span class="n">Champamiel</span><span class="dots"></span><span class="p">13 €</span></div><div class="dish-d">Champagne, miel, framboise fraîche</div>
-            <div class="dish"><span class="n">Piña Colada</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhum, coco</div>
-            <div class="dish"><span class="n">St Germain Spritz</span><span class="dots"></span><span class="p">8 €</span></div>
-            <div class="dish"><span class="n">Hugo</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">St Germain, menthe, bulles</div>
-            <div class="dish"><span class="n">Moscow Mule</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Vodka, citron vert, ginger beer</div>
-            <div class="dish"><span class="n">Pornstar Martini</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Vodka, fruit de la passion</div>
+            <h4>Nos signatures</h4>
+            <div class="dish"><span class="n">Champamiel</span><span class="dots"></span><span class="p">13 €</span></div><div class="dish-d">Champagne, miel, framboises fraîches — la création maison</div>
+            <div class="dish"><span class="n">Basil Smash</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Gin, basilic frais, citron — celui qu'on vous redemande</div>
+            <div class="dish"><span class="n">Espresso Martini</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Vodka, espresso, liqueur de café</div>
+            <div class="dish"><span class="n">Pornstar Martini</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Vodka vanille, fruit de la passion</div>
+            <div class="dish"><span class="n">Cocktail Bô Passage</span><span class="dots"></span><span class="p">12 €</span></div><div class="dish-d">La création de la maison</div>
+            <div class="dish"><span class="n">Cocktail du jour</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">Demandez-nous</div>
+          </div>
+          <div class="mcat">
+            <h4>Les classiques</h4>
+            <div class="dish"><span class="n">Mojito</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhums, menthe, citron vert</div>
             <div class="dish"><span class="n">Margarita</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Tequila, triple sec, citron vert</div>
-            <div class="dish"><span class="n">Negroni</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Gin, Campari, vermouth</div>
-            <div class="dish"><span class="n">Caïpirinha</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Cachaça, citron vert</div>
+            <div class="dish"><span class="n">Negroni</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Gin, Campari, vermouth rouge</div>
+            <div class="dish"><span class="n">Old Fashioned</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Bourbon, sucre, angostura</div>
+            <div class="dish"><span class="n">Whisky Sour</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Whisky, citron, blanc d'œuf</div>
+            <div class="dish"><span class="n">Daiquiri</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhum blanc, citron vert</div>
             <div class="dish"><span class="n">Cosmopolitan</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Vodka, cranberry, citron vert</div>
-            <div class="dish"><span class="n">Daiquiri</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhum, citron vert</div>
-            <div class="dish"><span class="n">Tequila Sunrise</span><span class="dots"></span><span class="p">9 €</span></div>
-            <div class="dish"><span class="n">Cocktail du jour</span><span class="dots"></span><span class="p">8 €</span></div>
+            <div class="dish"><span class="n">Caïpirinha</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Cachaça, citron vert, sucre</div>
+            <div class="dish"><span class="n">Moscow Mule</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Vodka, citron vert, ginger beer</div>
+            <div class="dish"><span class="n">Mai Tai</span><span class="dots"></span><span class="p">11 €</span></div><div class="dish-d">Rhums, orgeat, orange, citron vert</div>
+            <div class="dish"><span class="n">Dark 'n' Stormy</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhum ambré, ginger beer</div>
+            <div class="dish"><span class="n">Paloma</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Tequila, pamplemousse, citron vert</div>
+            <div class="dish"><span class="n">Gin Fizz</span><span class="dots"></span><span class="p">9 €</span></div><div class="dish-d">Gin, citron, soda</div>
+            <div class="dish"><span class="n">Long Island Iced Tea</span><span class="dots"></span><span class="p">12 €</span></div><div class="dish-d">Cinq alcools, cola</div>
+          </div>
+          <div class="mcat">
+            <h4>Bulles &amp; spritz</h4>
+            <div class="dish"><span class="n">Spritz</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">Aperol, prosecco, soda</div>
+            <div class="dish"><span class="n">St Germain Spritz</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">Liqueur de sureau, prosecco</div>
+            <div class="dish"><span class="n">Hugo</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">St Germain, menthe, bulles</div>
+            <div class="dish"><span class="n">French 75</span><span class="dots"></span><span class="p">12 €</span></div><div class="dish-d">Gin, citron, champagne</div>
+            <div class="dish"><span class="n">Bellini</span><span class="dots"></span><span class="p">12 €</span></div><div class="dish-d">Champagne, pêche blanche</div>
+            <div class="dish"><span class="n">Kir royal</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">Crème de cassis, champagne</div>
+          </div>
+          <div class="mcat">
+            <h4>Longs &amp; fruités</h4>
+            <div class="dish"><span class="n">Piña Colada</span><span class="dots"></span><span class="p">10 €</span></div><div class="dish-d">Rhum, coco, ananas</div>
+            <div class="dish"><span class="n">Sex on the Beach</span><span class="dots"></span><span class="p">9 €</span></div><div class="dish-d">Vodka, pêche, orange, cranberry</div>
+            <div class="dish"><span class="n">Tequila Sunrise</span><span class="dots"></span><span class="p">9 €</span></div><div class="dish-d">Tequila, orange, grenadine</div>
+            <div class="dish"><span class="n">Blue Lagoon</span><span class="dots"></span><span class="p">9 €</span></div><div class="dish-d">Vodka, curaçao bleu, limonade</div>
+            <div class="dish"><span class="n">Cuba Libre</span><span class="dots"></span><span class="p">9 €</span></div><div class="dish-d">Rhum, cola, citron vert</div>
+            <div class="dish"><span class="n">Gin Tonic</span><span class="dots"></span><span class="p">8 €</span></div><div class="dish-d">Gin, tonic, concombre ou citron</div>
           </div>
           <div class="mcat">
             <h4>Mocktails · sans alcool</h4>
-            <div class="dish"><span class="n">Free Mojito</span><span class="dots"></span><span class="p">7 €</span></div>
-            <div class="dish"><span class="n">Free Piña Colada</span><span class="dots"></span><span class="p">7 €</span></div>
-            <div class="dish"><span class="n">Virgin Spritz</span><span class="dots"></span><span class="p">6 €</span></div>
+            <div class="dish"><span class="n">Free Mojito</span><span class="dots"></span><span class="p">7 €</span></div><div class="dish-d">Menthe, citron vert, soda</div>
+            <div class="dish"><span class="n">Free Piña Colada</span><span class="dots"></span><span class="p">7 €</span></div><div class="dish-d">Coco, ananas</div>
+            <div class="dish"><span class="n">Virgin Spritz</span><span class="dots"></span><span class="p">6 €</span></div><div class="dish-d">Orange, tonic</div>
+            <div class="dish"><span class="n">Virgin Sunrise</span><span class="dots"></span><span class="p">6 €</span></div><div class="dish-d">Orange, grenadine</div>
           </div>
           <div class="mcat">
             <h4>Apéritifs</h4>
-            <div class="dish"><span class="n">Coupe de champagne maison</span><span class="dots"></span><span class="p">10 €</span></div>
+            <div class="dish"><span class="n">Coupe de champagne</span><span class="dots"></span><span class="p">10 €</span></div>
             <div class="dish"><span class="n">Kir</span><span class="dots"></span><span class="p">4 €</span></div>
             <div class="dish"><span class="n">Kir royal</span><span class="dots"></span><span class="p">8 €</span></div>
             <div class="dish"><span class="n">Martini blanc / rouge</span><span class="dots"></span><span class="p">6 €</span></div>
@@ -617,10 +642,10 @@
           </div>
         </div>
 
-        <div class="hh">
+        <div class="hh" style="margin-top:1.2rem">
           <span class="kicker">Du mardi au vendredi</span>
           <h3>Happy hour 17h30 – 19h30</h3>
-          <p style="font-size:.95rem;color:rgba(251,244,233,.85)">Du mardi au vendredi, pour commencer la soirée en douceur. Grande planche à partager.</p>
+          <p style="font-size:.95rem;color:rgba(251,244,233,.85)">Du mardi au vendredi, pour commencer la soirée en douceur. Assiette charcuterie ou fromages à partager.</p>
           <div class="tt">
             <div><span>2,50 €</span><small>le demi</small></div>
             <div><span>5 €</span><small>la pinte</small></div>
@@ -647,7 +672,7 @@
       <span class="kicker">La cave &amp; les boissons</span>
       <h2 class="title">Vins, bulles &amp; spiritueux</h2>
       <div class="rule short"><i></i></div>
-      <p class="lead">Une cave courte mais choisie, avec une place d'honneur pour la Côte Roannaise du Domaine des 7 Parcelles, à Villemontais, à vingt minutes d'ici.</p>
+      <p class="lead">Une cave à vin avec du choix, et une place d'honneur pour la Côte Roannaise du Domaine des 7 Parcelles, à Villemontais, à vingt minutes d'ici.</p>
     </div>
 
     <div class="reveal" style="margin-top:2rem">
@@ -655,26 +680,27 @@
         <summary>Vins au verre &amp; bulles</summary>
         <div class="body">
           <div class="grp">Vins au verre (12 cl)</div>
-          <div><div class="dish"><span class="n">Blanc — Côte Roannaise « La Passation »<span class="local">Local</span></span><span class="dots"></span><span class="p">5 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
-          <div class="dish"><span class="n">Blanc — Côtes du Rhône</span><span class="dots"></span><span class="p">5 €</span></div>
-          <div class="dish"><span class="n">Blanc — du moment</span><span class="dots"></span><span class="p">6 €</span></div>
-          <div class="dish"><span class="n">Rouge — Côte Roannaise « Gamay &amp; Co »<span class="local">Local</span></span><span class="dots"></span><span class="p">5 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div></div>
-          <div><div class="dish"><span class="n">Rouge — Côtes du Rhône</span><span class="dots"></span><span class="p">7 €</span></div>
-          <div class="dish"><span class="n">Rouge — du moment</span><span class="dots"></span><span class="p">7 €</span></div>
-          <div class="dish"><span class="n">Rosé — sélection du moment</span><span class="dots"></span><span class="p">6 €</span></div>
-          <div class="dish"><span class="n">Prosecco</span><span class="dots"></span><span class="p">6 €</span></div></div>
+          <div><div class="dish"><span class="n">Blanc · Côte Roannaise · La Passation<span class="local">Local</span></span><span class="dots"></span><span class="p">5 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
+          <div class="dish"><span class="n">Blanc · Côtes du Rhône</span><span class="dots"></span><span class="p">5 €</span></div>
+          <div class="dish"><span class="n">Blanc · du moment</span><span class="dots"></span><span class="p">6 €</span></div>
+          <div class="dish"><span class="n">Rouge · Côte Roannaise · Gamay &amp; Co<span class="local">Local</span></span><span class="dots"></span><span class="p">5 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div></div>
+          <div><div class="dish"><span class="n">Rouge · Côtes du Rhône</span><span class="dots"></span><span class="p">7 €</span></div>
+          <div class="dish"><span class="n">Rouge · du moment</span><span class="dots"></span><span class="p">7 €</span></div>
+          <div class="dish"><span class="n">Rosé · du moment</span><span class="dots"></span><span class="p">6 €</span></div>
+          <div class="dish"><span class="n">Prosecco</span><span class="dots"></span><span class="p">6 €</span></div>
+          <div class="dish"><span class="n">Moscato d'Asti</span><span class="dots"></span><span class="p">6 €</span></div>
+          <div class="dish"><span class="n">Coupe de Champagne</span><span class="dots"></span><span class="p">10 €</span></div></div>
           <div class="grp">Les bulles (bouteille)</div>
-          <div><div class="dish"><span class="n">Rosé pétillant demi-sec « 7 »<span class="local">Local</span></span><span class="dots"></span><span class="p">21 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
+          <div><div class="dish"><span class="n">Rosé pétillant · 7<span class="local">Local</span></span><span class="dots"></span><span class="p">21 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
           <div class="dish"><span class="n">Prosecco</span><span class="dots"></span><span class="p">21 €</span></div></div>
-          <div><div class="dish"><span class="n">Moscato d'Asti</span><span class="dots"></span><span class="p">21 €</span></div>
-          <div class="dish"><span class="n">Italie « Barolo Villa Pani » Barbera d'Asti</span><span class="dots"></span><span class="p">49 €</span></div></div>
+          <div><div class="dish"><span class="n">Moscato d'Asti</span><span class="dots"></span><span class="p">21 €</span></div></div>
           <div class="grp">Champagnes (75 cl)</div>
-          <div><div class="dish"><span class="n">Brut Blanc de Blancs 1er Cru — Haton &amp; Filles</span><span class="dots"></span><span class="p">78 €</span></div>
-          <div class="dish"><span class="n">Brut Impérial — Moët &amp; Chandon</span><span class="dots"></span><span class="p">98 €</span></div>
-          <div class="dish"><span class="n">Brut — Veuve Clicquot</span><span class="dots"></span><span class="p">120 €</span></div></div>
-          <div><div class="dish"><span class="n">Brut Rosé — Deutz</span><span class="dots"></span><span class="p">120 €</span></div>
-          <div class="dish"><span class="n">Brut Blanc de Blancs — Deutz</span><span class="dots"></span><span class="p">190 €</span></div>
-          <div class="dish"><span class="n">Brut — Dom Pérignon</span><span class="dots"></span><span class="p">300 €</span></div></div>
+          <div><div class="dish"><span class="n">Haton · Blanc de Blancs 1er Cru</span><span class="dots"></span><span class="p">78 €</span></div>
+          <div class="dish"><span class="n">Moët &amp; Chandon · Brut Impérial</span><span class="dots"></span><span class="p">98 €</span></div>
+          <div class="dish"><span class="n">Veuve Clicquot · Brut</span><span class="dots"></span><span class="p">120 €</span></div></div>
+          <div><div class="dish"><span class="n">Deutz · Brut Rosé</span><span class="dots"></span><span class="p">120 €</span></div>
+          <div class="dish"><span class="n">Deutz · Blanc de Blancs</span><span class="dots"></span><span class="p">190 €</span></div>
+          <div class="dish"><span class="n">Dom Pérignon · Brut</span><span class="dots"></span><span class="p">300 €</span></div></div>
         </div>
       </details>
 
@@ -682,28 +708,28 @@
         <summary>La cave · rouges, blancs, rosés</summary>
         <div class="body">
           <div class="grp">Rouges</div>
-          <div><div class="dish"><span class="n">Côte Roannaise « Gamay &amp; Co »<span class="local">Local</span></span><span class="dots"></span><span class="p">15 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
-          <div class="dish"><span class="n">Côte du Rhône « Parallèle 45 » Jaboulet Aîné</span><span class="dots"></span><span class="p">25 €</span></div>
-          <div class="dish"><span class="n">Bourgogne « Mercurey » Buissonnier</span><span class="dots"></span><span class="p">33 €</span></div>
-          <div class="dish"><span class="n">Saint-Joseph — Pierre Gaillard</span><span class="dots"></span><span class="p">54 €</span></div></div>
-          <div><div class="dish"><span class="n">Bourgogne « Rully » Domaine Doudet Naudin</span><span class="dots"></span><span class="p">59 €</span></div>
-          <div class="dish"><span class="n">Bourgogne « Les Guerets 1er Cru » Aloxe-Corton</span><span class="dots"></span><span class="p">76 €</span></div>
-          <div class="dish"><span class="n">Côte du Rhône « Côte Rôtie » P. Gaillard</span><span class="dots"></span><span class="p">76 €</span></div></div>
+          <div><div class="dish"><span class="n">Côte Roannaise · Gamay &amp; Co<span class="local">Local</span></span><span class="dots"></span><span class="p">15 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
+          <div class="dish"><span class="n">Côtes du Rhône · Parallèle 45 · Jaboulet</span><span class="dots"></span><span class="p">25 €</span></div>
+          <div class="dish"><span class="n">Mercurey · Buissonnier</span><span class="dots"></span><span class="p">33 €</span></div>
+          <div class="dish"><span class="n">Saint-Joseph · Pierre Gaillard</span><span class="dots"></span><span class="p">54 €</span></div></div>
+          <div><div class="dish"><span class="n">Rully · Doudet-Naudin</span><span class="dots"></span><span class="p">59 €</span></div>
+          <div class="dish"><span class="n">Aloxe-Corton 1er Cru · Les Guérets</span><span class="dots"></span><span class="p">76 €</span></div>
+          <div class="dish"><span class="n">Côte-Rôtie · Pierre Gaillard</span><span class="dots"></span><span class="p">76 €</span></div></div>
           <div class="grp">Blancs</div>
-          <div><div class="dish"><span class="n">Côte Roannaise « La Passation »<span class="local">Local</span></span><span class="dots"></span><span class="p">18 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
-          <div class="dish"><span class="n">Côte de Gascogne « Chambre d'amour » moelleux</span><span class="dots"></span><span class="p">18 €</span></div>
-          <div class="dish"><span class="n">Côte Roannaise « Émotion »<span class="local">Local</span></span><span class="dots"></span><span class="p">21 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
-          <div class="dish"><span class="n">Italie « Pizzoato » Venezia</span><span class="dots"></span><span class="p">28 €</span></div></div>
-          <div><div class="dish"><span class="n">Mâcon « Les Fleurs Blanches » Verizet</span><span class="dots"></span><span class="p">28 €</span></div>
-          <div class="dish"><span class="n">Bourgogne « Montagny 1er Cru » Buissonnier</span><span class="dots"></span><span class="p">38 €</span></div>
-          <div class="dish"><span class="n">Sancerre « Château de Sancerre »</span><span class="dots"></span><span class="p">38 €</span></div>
-          <div class="dish"><span class="n">Châteauneuf-du-Pape « Clos l'Oratoire des Papes »</span><span class="dots"></span><span class="p">64 €</span></div></div>
+          <div><div class="dish"><span class="n">Côte Roannaise · La Passation<span class="local">Local</span></span><span class="dots"></span><span class="p">18 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
+          <div class="dish"><span class="n">Côtes de Gascogne · Chambre d'amour</span><span class="dots"></span><span class="p">18 €</span></div>
+          <div class="dish"><span class="n">Côte Roannaise · Émotion<span class="local">Local</span></span><span class="dots"></span><span class="p">21 €</span></div><div class="dish-d">Domaine des 7 Parcelles</div>
+          <div class="dish"><span class="n">Venezia · Pizzoato · Italie</span><span class="dots"></span><span class="p">28 €</span></div></div>
+          <div><div class="dish"><span class="n">Mâcon · Les Fleurs Blanches · Verizet</span><span class="dots"></span><span class="p">28 €</span></div>
+          <div class="dish"><span class="n">Montagny 1er Cru · Buissonnier</span><span class="dots"></span><span class="p">38 €</span></div>
+          <div class="dish"><span class="n">Sancerre · Château de Sancerre</span><span class="dots"></span><span class="p">38 €</span></div>
+          <div class="dish"><span class="n">Châteauneuf-du-Pape · Clos de l'Oratoire</span><span class="dots"></span><span class="p">64 €</span></div></div>
           <div class="grp">Rosés</div>
-          <div><div class="dish"><span class="n">Méditerranée « La Petite Note Bleue » HVE</span><span class="dots"></span><span class="p">21 €</span></div>
-          <div class="dish"><span class="n">Côte de Gascogne « Chambre d'amour » doux</span><span class="dots"></span><span class="p">24 €</span></div></div>
-          <div><div class="dish"><span class="n">Côte de Provence « Les Voiles » St-Tropez</span><span class="dots"></span><span class="p">29 €</span></div>
-          <div class="dish"><span class="n">Côte de Provence « Marafiance » Château Cavalier</span><span class="dots"></span><span class="p">34 €</span></div>
-          <div class="dish"><span class="n">Côte de Provence « Minuty Prestige »</span><span class="dots"></span><span class="p">34 €</span></div></div>
+          <div><div class="dish"><span class="n">Méditerranée · La Petite Note Bleue</span><span class="dots"></span><span class="p">21 €</span></div>
+          <div class="dish"><span class="n">Côtes de Gascogne · Chambre d'amour</span><span class="dots"></span><span class="p">24 €</span></div></div>
+          <div><div class="dish"><span class="n">Côtes de Provence · Les Voiles</span><span class="dots"></span><span class="p">29 €</span></div>
+          <div class="dish"><span class="n">Côtes de Provence · Marafiance</span><span class="dots"></span><span class="p">34 €</span></div>
+          <div class="dish"><span class="n">Côtes de Provence · Prestige · Minuty</span><span class="dots"></span><span class="p">34 €</span></div></div>
         </div>
       </details>
 
@@ -711,33 +737,27 @@
         <summary>Bières &amp; spiritueux</summary>
         <div class="body">
           <div class="grp">Bières</div>
-          <div><div class="dish"><span class="n">Bière du moment — 25 cl / 50 cl</span><span class="dots"></span><span class="p">3,50 € / 7 €</span></div>
+          <div><div class="dish"><span class="n">Bière du moment — 25 cl / 50 cl</span><span class="dots"></span><span class="p">4 € / 8 €</span></div>
           <div class="dish"><span class="n">Leffe — 25 cl / 50 cl</span><span class="dots"></span><span class="p">3,50 € / 7 €</span></div></div>
           <div><div class="dish"><span class="n">Moretti — 25 cl / 50 cl</span><span class="dots"></span><span class="p">3,50 € / 7 €</span></div>
           <div class="dish"><span class="n">Panaché · Monaco</span><span class="dots"></span><span class="p">3,50 €</span></div></div>
           <div class="grp">Whiskies (4 cl)</div>
           <div><div class="dish"><span class="n">Aberlour</span><span class="dots"></span><span class="p">10 €</span></div>
-          <div class="dish"><span class="n">Akashi</span><span class="dots"></span><span class="p">7 €</span></div>
           <div class="dish"><span class="n">Ballantine's</span><span class="dots"></span><span class="p">7 €</span></div>
-          <div class="dish"><span class="n">Glann Armor</span><span class="dots"></span><span class="p">11 €</span></div>
-          <div class="dish"><span class="n">Glenfield 18</span><span class="dots"></span><span class="p">14 €</span></div></div>
+          <div class="dish"><span class="n">Glenfield 18 ans</span><span class="dots"></span><span class="p">14 €</span></div></div>
           <div><div class="dish"><span class="n">Jack Daniel's n°7 · Apple · Spice</span><span class="dots"></span><span class="p">8 €</span></div>
-          <div class="dish"><span class="n">Jim Beam</span><span class="dots"></span><span class="p">7 €</span></div>
-          <div class="dish"><span class="n">Mount Gay</span><span class="dots"></span><span class="p">8 €</span></div>
-          <div class="dish"><span class="n">Paddy</span><span class="dots"></span><span class="p">8 €</span></div>
           <div class="dish"><span class="n">Toki</span><span class="dots"></span><span class="p">9 €</span></div></div>
           <div class="grp">Vodkas (4 cl)</div>
-          <div><div class="dish"><span class="n">Beluga</span><span class="dots"></span><span class="p">10 €</span></div>
+          <div>
           <div class="dish"><span class="n">Belvedere</span><span class="dots"></span><span class="p">10 €</span></div>
           <div class="dish"><span class="n">Grey Goose</span><span class="dots"></span><span class="p">12 €</span></div></div>
-          <div><div class="dish"><span class="n">Purity</span><span class="dots"></span><span class="p">9 €</span></div>
-          <div class="dish"><span class="n">Fair</span><span class="dots"></span><span class="p">8 €</span></div>
+          <div>
           <div class="dish"><span class="n">Zubrówka</span><span class="dots"></span><span class="p">7 €</span></div></div>
           <div class="grp">Gins (4 cl)</div>
           <div><div class="dish"><span class="n">Hendrick's</span><span class="dots"></span><span class="p">9 €</span></div>
-          <div class="dish"><span class="n">Bombay</span><span class="dots"></span><span class="p">8 €</span></div>
+          <div class="dish"><span class="n">Bombay Sapphire</span><span class="dots"></span><span class="p">8 €</span></div>
           <div class="dish"><span class="n">The Botanist</span><span class="dots"></span><span class="p">10 €</span></div></div>
-          <div><div class="dish"><span class="n">Ki No Bi</span><span class="dots"></span><span class="p">12 €</span></div>
+          <div>
           <div class="dish"><span class="n">Gin du moment</span><span class="dots"></span><span class="p">12 €</span></div></div>
           <div class="grp">Rhums · tequila (4 cl)</div>
           <div><div class="dish"><span class="n">Diplomatico</span><span class="dots"></span><span class="p">9 €</span></div>
@@ -759,18 +779,15 @@
           <div><div class="dish"><span class="n">Coca-Cola · Orangina · Oasis · Ice Tea · Perrier</span><span class="dots"></span><span class="p">3,50 €</span></div>
           <div class="dish"><span class="n">Schweppes (agrume, lemon ou tonic)</span><span class="dots"></span><span class="p">3,50 €</span></div>
           <div class="dish"><span class="n">Jus de fruits Bissardon 100 % pur jus (le verre)</span><span class="dots"></span><span class="p">3,50 €</span></div></div>
-          <div><div class="dish"><span class="n">Sirop à l'eau</span><span class="dots"></span><span class="p">2,50 €</span></div>
-          <div class="dish"><span class="n">Diabolo</span><span class="dots"></span><span class="p">3 €</span></div>
+          <div><div class="dish"><span class="n">Diabolo</span><span class="dots"></span><span class="p">3,50 €</span></div>
+          <div class="dish"><span class="n">Sirop à l'eau</span><span class="dots"></span><span class="p">3 €</span></div>
           <div class="dish"><span class="n">Montarcher / Sparea 33 cl (plate ou pétillante)</span><span class="dots"></span><span class="p">3 €</span></div>
           <div class="dish"><span class="n">Montarcher / Sparea 1 L (plate ou pétillante)</span><span class="dots"></span><span class="p">5 €</span></div></div>
           <div class="grp">Boissons chaudes</div>
-          <div><div class="dish"><span class="n">Café « illy »</span><span class="dots"></span><span class="p">2 €</span></div>
-          <div class="dish"><span class="n">Café allongé</span><span class="dots"></span><span class="p">2,50 €</span></div>
-          <div class="dish"><span class="n">Café crème</span><span class="dots"></span><span class="p">3 €</span></div>
-          <div class="dish"><span class="n">Cappuccino</span><span class="dots"></span><span class="p">4 €</span></div></div>
-          <div><div class="dish"><span class="n">Café frappé</span><span class="dots"></span><span class="p">5 €</span></div>
-          <div class="dish"><span class="n">Infusion · Thé</span><span class="dots"></span><span class="p">3,50 €</span></div>
-          <div class="dish"><span class="n">Chocolat chaud</span><span class="dots"></span><span class="p">4 €</span></div></div>
+          <div><div class="dish"><span class="n">Café</span><span class="dots"></span><span class="p">2 €</span></div>
+          <div class="dish"><span class="n">Café viennois</span><span class="dots"></span><span class="p">4 €</span></div>
+          <div class="dish"><span class="n">Café frappé</span><span class="dots"></span><span class="p">5 €</span></div></div>
+          <div><div class="dish"><span class="n">Thé · Infusion</span><span class="dots"></span><span class="p">3,50 €</span></div></div>
         </div>
       </details>
     </div>
@@ -794,7 +811,7 @@
       <a href="img/mur-art.jpg"><img src="img/mur-art.jpg" alt="Le mur d'affiches de la salle" loading="lazy"></a>
       <a href="img/trio-cocktails.jpg" class="t"><img src="img/trio-cocktails.jpg" alt="Trois cocktails sous la lampe" loading="lazy"></a>
       <a href="img/salle-soir.jpg" class="w"><img src="img/salle-soir.jpg" alt="La salle en soirée" loading="lazy"></a>
-      <a href="img/tajine-semoule.jpg"><img src="img/tajine-semoule.jpg" alt="Tajine et semoule maison" loading="lazy"></a>
+      <a href="img/basil-smash.jpg"><img src="img/basil-smash.jpg" alt="Basil Smash, gin et basilic frais" loading="lazy"></a>
       <a href="img/bar-verres.jpg"><img src="img/bar-verres.jpg" alt="Les verres alignés derrière le bar" loading="lazy"></a>
       <a href="img/entree-place.jpg" class="w"><img src="img/entree-place.jpg" alt="L'entrée et la vue sur la place" loading="lazy"></a>
       <a href="img/espresso-table.jpg"><img src="img/espresso-table.jpg" alt="Espresso Martini sur la table" loading="lazy"></a>
@@ -811,7 +828,7 @@
       <span class="kicker">Les rendez-vous</span>
       <h2 class="title">Soirées &amp; privatisation</h2>
       <div class="rule short"><i></i></div>
-      <p class="lead">Trois rendez-vous chaque semaine sous les arcades. Et pour vos grandes occasions, la maison est à vous.</p>
+      <p class="lead">Quatre rendez-vous chaque semaine sous les arcades. Et pour vos grandes occasions, la maison est à vous.</p>
     </div>
     <div class="ev reveal">
       <article>
@@ -824,8 +841,12 @@
       </article>
       <article>
         <img src="img/barmaid.jpg" alt="La scène ouverte du vendredi" loading="lazy">
-        <div class="b"><span class="kicker">Vendredi 4 déc. · dès 20h · The Velvet Touch</span><h3>Scène ouverte &amp; live</h3><p>Ce vendredi : The Velvet Touch, duo piano, guitare et voix, pop &amp; soul. Et chaque vendredi, la scène est à vous : programme et inscriptions ci-dessous. Entrée libre.</p><a href="#scene-ouverte">Voir le programme · s'inscrire</a></div>
+        <div class="b"><span class="kicker">Tous les vendredis · dès 20h</span><h3>Scène ouverte</h3><p>Musiciens, chanteurs, DJ, humoristes, slameurs : chaque vendredi, la scène est à vous. Programme des artistes retenus et inscriptions ci-dessous. Entrée libre.</p><a href="#scene-ouverte">Voir le programme · s'inscrire</a></div>
       </article>
+        <article>
+          <img src="img/salle-soir.jpg" alt="DJ live le samedi soir au Bô Passage" loading="lazy">
+          <div class="b"><span class="kicker">Tous les samedis · dès 20h</span><h3>DJ live</h3><p>Le samedi, un DJ en live jusqu'à une heure du matin : cocktails, bulles et tapas, la salle en mode lounge sous les arcades. Entrée libre.</p><a href="tel:+33670004900">Réserver une table</a></div>
+        </article>
     </div>
 
     <div class="privat reveal">
@@ -836,7 +857,7 @@
         <div class="rule left"><i></i></div>
         <p class="lead">Anniversaire, pot de départ, séminaire ou afterwork d'entreprise : la salle se privatise, en totalité ou en partie, même en dehors des horaires d'ouverture — le dimanche et le lundi compris.</p>
         <ul>
-          <li>Cocktails, planches et tapas sur mesure, couscous sur commande</li>
+          <li>Bar à cocktails, planches et tapas sur mesure</li>
           <li>Deux salons distincts : la grande salle sous les arcades et le salon à la cheminée</li>
           <li>Ambiance musicale, DJ sur demande</li>
         </ul>
@@ -969,7 +990,7 @@
 <footer>
   <div class="wrap">
     <div class="brand">Bô Passage</div>
-    <div class="tag">Bar à vin · Tapas · Lounge — Place du Marché, Roanne</div>
+    <div class="tag">Bar à cocktails · Bar à vin · Tapas — Place du Marché, Roanne</div>
     <nav class="f">
       <a href="#maison">La maison</a><a href="#carte">La carte</a><a href="#bar">Bar</a><a href="#cave">Cave</a><a href="#galerie">Galerie</a><a href="#evenements">Soirées</a><a href="#scene-ouverte">Scène ouverte</a><a href="#contact">Contact</a><a href="#mentions">Mentions légales</a>
     </nav>
@@ -1000,8 +1021,8 @@
   // À mettre à jour chaque semaine : une ligne par artiste retenu.
   // date : "AAAA-MM-JJ" (un vendredi) · artiste : nom ou nom de scène · type : musique, DJ, stand-up, slam… · genre : précision libre
   const PROGRAMME = [
-    { date: "2026-12-04", artiste: "The Velvet Touch", type: "Live · pop & soul", genre: "Duo piano, guitare et voix — covers pop, soul et jazz. Dès 20h, pause à 21h, fin vers 22h." },
-    { date: "2026-12-12", artiste: "Mix by Jeremy Avedian", type: "DJ set · samedi", genre: "Soirée DJ sous les arcades, dès 21h." },
+    // { date: "2026-11-14", artiste: "Nom de l'artiste", type: "Musique live", genre: "Guitare-voix, pop-folk" },
+    // { date: "2026-11-14", artiste: "Autre artiste",   type: "Stand-up",     genre: "20 min" },
   ];
   (function(){
     const box=document.getElementById('programme');
@@ -1052,7 +1073,7 @@
     const pd=(d+6)%7;const prev=(H[pd]||[]).slice(-1)[0];
     if(prev && m<5*60 && prev[2]*60+prev[3]>24*60){d=pd;m+=24*60}
     document.querySelectorAll('#hours tr').forEach(tr=>{if(+tr.dataset.d===now.getDay())tr.classList.add('today')});
-    const f=(h,mi)=>(h===24&&!mi)?'minuit':(h%24)+'h'+(mi?String(mi).padStart(2,'0'):'');
+    const f=(h,mi)=>(h%24)+'h'+(mi?String(mi).padStart(2,'0'):'');
     let txt='',cls='closed';
     for(const [h1,m1,h2,m2] of H[d]){const a=h1*60+m1,b=h2*60+m2;
       if(m>=a&&m<b){txt='Ouvert · jusqu\'à '+f(h2,m2);cls='open';break}
